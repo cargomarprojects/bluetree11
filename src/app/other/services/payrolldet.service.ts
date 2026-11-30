@@ -113,6 +113,7 @@ export class PayrollDetService {
         SearchData.page_rowcount = this.gs.ROWS_TO_DISPLAY;
         SearchData.MBL_ID = this.mbl_pkid;
         SearchData.PDATE = this.record.searchQuery.todate;
+        SearchData.MBL_REFNO = this.mbl_refno;
         SearchData.page_count = 0;
         SearchData.page_rows = 0;
         SearchData.page_current = -1;

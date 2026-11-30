@@ -22,7 +22,10 @@ export interface Tbl_Cargo_Payrolldet {
     cpd_remarks: string;
     cpd_inv_id: string;
     cpd_inv_no: string;
-    
+    created_by: string;
+    cpd_mbl_refno: string;
+    rec_branch_code: string;
+
     A1: number;
     A2: number;
     A3: number;

@@ -58,7 +58,12 @@
         <td>{{rec.NET | number : '1.2-2'}}</td>
         <td>{{rec.EMPLR_CONTRIBUTION | number : '1.2-2'}}</td>
         <td [style.color]="rec.cpd_remarks.includes('MISMATCH')?'red':'black'">{{rec.cpd_remarks}}</td>
-        <td>{{rec.cpd_inv_no}}</td>
+        <!-- <td>{{rec.cpd_inv_no}}</td> -->
+        <td>
+          <a class="hlink"
+            [routerLink]="gs.Link2Page('INVNO', 'PR', rec.cpd_mbl_refno, rec.cpd_mbl_id,'',rec.cpd_inv_id, 'L',rec.rec_branch_code,'',rec.cpd_emp_name,rec.created_by)"
+            [queryParams]="gs.Link2Page('INVNO', 'PR', rec.cpd_mbl_refno, rec.cpd_mbl_id,'',rec.cpd_inv_id, 'P',rec.rec_branch_code,'',rec.cpd_emp_name,rec.created_by)">{{rec.cpd_inv_no}}</a>
+        </td>
         <td *ngIf="mainservice.canDelete" style="text-align:center"><i class="fa fa-trash  fa-lg pointer"
             aria-hidden="true" (click)="mainservice.DeleteRow(rec)"></i></td>
       </tr>
