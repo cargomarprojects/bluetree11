@@ -34,7 +34,8 @@
                   </div>
                   <label class="col-2 col-form-label col-form-label-sm">Date</label>
                   <div class="col-4">
-                    <app-date #_pick_order_date [inputdate]="record.pick_order_date" (ValueChanged)="record.pick_order_date=$event">
+                    <app-date #_pick_order_date [inputdate]="record.pick_order_date"
+                      (ValueChanged)="record.pick_order_date=$event">
                     </app-date>
                   </div>
                 </div>
@@ -62,7 +63,7 @@
                 <div class="col-10">
                   <!-- <input class="form-control form-control-sm" type="text" (blur)="onBlur('pick_truk_name')"
                       [(ngModel)]="record.pick_truk_name" maxlength="60" /> -->
-                  <InputBox  [(inputModel)]="record.pick_truk_name" [maxlength]="60" [uppercase]="true" #_pick_truk_name>
+                  <InputBox [(inputModel)]="record.pick_truk_name" [maxlength]="60" [uppercase]="true" #_pick_truk_name>
                   </InputBox>
                 </div>
               </div>
@@ -491,7 +492,7 @@
                   </div>
                 </div>
                 <div class="form-group row">
-  
+
                   <label class="col-4 col-form-label col-form-label-sm pr-0">Voyage</label>
                   <div class="col-8 ">
                     <!-- <input class="form-control form-control-sm " type="text" (blur)="onBlur('pick_voyage')"
@@ -515,6 +516,8 @@
                         </th>
                         <th>CONTAINER</th>
                         <th>SEAL.NO</th>
+                        <th>WEIGHT</th>
+                        <th>CBM</th>
                       </tr>
                     </thead>
                     <tbody class="page-body-tbody">
@@ -522,6 +525,8 @@
                         <td><input type="checkbox" [(ngModel)]="rec.cntr_selected"></td>
                         <td>{{rec.cntr_no}}</td>
                         <td>{{rec.cntr_sealno}}</td>
+                        <td>{{rec.cntr_weight}}</td>
+                        <td>{{rec.cntr_cbm}}</td>
                       </tr>
                     </tbody>
                   </table>
