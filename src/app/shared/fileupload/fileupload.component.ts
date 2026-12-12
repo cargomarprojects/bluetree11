@@ -570,10 +570,12 @@ export class FileUploadComponent implements OnInit {
 
   OpenFile(_rec: Table_Mast_Files) {
 
+
     if (_rec.files_aws_bucket) {
       this.OpenFromS3(_rec);
       return;
     }
+
 
     window.open(_rec.file_uri, '_blank');
 
