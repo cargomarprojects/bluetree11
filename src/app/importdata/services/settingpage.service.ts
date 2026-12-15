@@ -63,7 +63,7 @@ export class SettingPageService {
         this.record = <SettingPageModel>{
             errormessage: '',
             records: [],
-            searchQuery: <SearchQuery>{ searchString: '', subcategory:'AGENT' },
+            searchQuery: <SearchQuery>{ searchString: '', messageSender: '', subcategory:'NA' },
             pageQuery: <PageQuery>{ action: 'NEW', page_count: 0, page_current: -1, page_rowcount: 0, page_rows: 0 }
         };
 
@@ -99,10 +99,13 @@ export class SettingPageService {
             SearchData.SEARCHSTRING = '';
         else
             SearchData.SEARCHSTRING = this.record.searchQuery.searchString;
-        if (this.gs.isBlank(this.record.searchQuery.subcategory))
+        SearchData.SENDER = this.gs.isBlank(this.record.searchQuery.messageSender) ? '' : this.record.searchQuery.messageSender.trim();
+        if (this.gs.isBlank(this.record.searchQuery.subcategory) || this.record.searchQuery.subcategory == 'NA')
             SearchData.SUBCATEGORY = '';
         else
             SearchData.SUBCATEGORY = this.record.searchQuery.subcategory;
+        SearchData.REC_BRANCH_CODE = this.gs.branch_code;
+        SearchData.EXACT = this.record.searchQuery.exact == true ? 'Y' : 'N';
         SearchData.page_count = 0;
         SearchData.page_rows = 0;
         SearchData.page_current = -1;
@@ -118,6 +121,7 @@ export class SettingPageService {
         this.List(SearchData).subscribe(response => {
             this.record.pageQuery = <PageQuery>{ action: 'NEW', page_rows: response.page_rows, page_count: response.page_count, page_current: response.page_current, page_rowcount: response.page_rowcount };
             this.record.records = response.list;
+            this.record.table = response.table;
             this.mdata$.next(this.record);
         }, error => {
             this.record.errormessage = this.gs.getError(error);
@@ -135,6 +139,7 @@ export class SettingPageService {
         this.record.errormessage = '';
         var SearchData = this.gs.UserInfo;
         SearchData.pkid = _rec.link_pkid;
+        SearchData.TABLE = this.record.table == 'edi_ai_link' ? 'edi_ai_link' : 'edi_link';
         this.DeleteRecord(SearchData)
             .subscribe(response => {
                 if (response.retvalue == false) {

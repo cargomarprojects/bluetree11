@@ -1,8 +1,11 @@
 <div class="page-header">
     <div class="col">
       <!-- {{mainservice.title}} -->
-      <label class="mr-1">Settings</label>
+      <label class="mr-1">Linked Data</label>
       <button class="btn btn-primary btn-sm mr-1" (click)="Close()">Return</button>
+      <span *ngIf="table$ | async as tbl" class="badge ml-2" [ngClass]="tbl == 'edi_ai_link' ? 'badge-success' : 'badge-secondary'" title="Mapping table listed below">
+        Mapping table: {{tbl}}
+      </span>
     </div>
   </div>
   <div *ngIf="errorMessage$ | async" class="alert alert-danger">
@@ -21,7 +24,10 @@
           <th>CATEGORY</th>
           <th>CODE</th>
           <th>DESC</th>
+          <th *ngIf="(table$ | async) == 'edi_ai_link'">ADD1</th>
           <th>LINKED-DESC</th>
+          <th *ngIf="(table$ | async) == 'edi_ai_link'">METHOD</th>
+          <th *ngIf="(table$ | async) == 'edi_ai_link'">CONF</th>
           <th>REMOVE</th>
         </tr>
       </thead>
@@ -31,7 +37,10 @@
           <td>{{rec.link_subcategory}}</td>
           <td>{{rec.link_source_code}}</td>
           <td>{{rec.link_source_name}}</td>
+          <td *ngIf="(table$ | async) == 'edi_ai_link'">{{rec.link_source_add1}}</td>
           <td>{{rec.link_target_name}}</td>
+          <td *ngIf="(table$ | async) == 'edi_ai_link'">{{rec.link_method}}</td>
+          <td *ngIf="(table$ | async) == 'edi_ai_link'">{{rec.link_confidence}}</td>
           <td class='hlink2' (click)="mainservice.RemoveRow(rec)">Remove</td>
         </tr>
       </tbody>

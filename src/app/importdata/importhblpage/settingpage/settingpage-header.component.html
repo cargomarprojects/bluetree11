@@ -1,21 +1,21 @@
 <div class="page-list">
     <div class="page-search">
         <div class="row">
-            <div class="col-md-4">
+            <div class="col-md-2">
                 <div class="form-group row">
-                    <label class="col-2 col-form-label col-form-label-sm">SearchString</label>
+                    <label class="col-4 col-form-label col-form-label-sm">Sender</label>
                     <div class="col-8">
-                        <InputBox [(inputModel)]="searchQuery.searchString" [maxlength]="1000" [uppercase]="true"
-                            #_searchstring>
+                        <InputBox [(inputModel)]="searchQuery.messageSender" [maxlength]="100" [uppercase]="true">
                         </InputBox>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="form-group row">
                     <label class="col-4 col-form-label col-form-label-sm">Category</label>
                     <div class="col-8">
                         <select class="form-control form-control-sm" [(ngModel)]="searchQuery.subcategory">
+                            <option [value]="'NA'">NA</option>
                             <option [value]="'AGENT'">AGENT</option>
                             <option [value]="'BRANCH'">BRANCH</option>
                             <option [value]="'CARGO MOVEMENT'">CARGO MOVEMENT</option>
@@ -36,13 +36,32 @@
             </div>
             <div class="col-md-4">
                 <div class="form-group row">
-                    <label class="col-2 col-form-label col-form-label-sm"></label>
+                    <label class="col-4 col-form-label col-form-label-sm">SearchString</label>
                     <div class="col-8">
+                        <InputBox [(inputModel)]="searchQuery.searchString" [maxlength]="1000" [uppercase]="true"
+                            #_searchstring>
+                        </InputBox>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-1">
+                <div class="form-group row">
+                    <div class="col-12">
+                        <button type="button" class="btn btn-sm" [ngClass]="searchQuery.exact ? 'btn-primary' : 'btn-outline-secondary'"
+                            [title]="searchQuery.exact ? 'Exact match: ON (click to turn off)' : 'Exact match: OFF (click to turn on)'"
+                            (click)="searchQuery.exact = !searchQuery.exact">
+                            <i class="fa fa-bullseye fa-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group row">
+                    <div class="col-12">
                         <button (click)="List('SCREEN')" class="btn btn-primary btn-sm mr-1">Search</button>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>

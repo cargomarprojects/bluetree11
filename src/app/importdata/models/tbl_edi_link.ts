@@ -22,11 +22,14 @@ export interface Tbl_edi_link {
     link_source_add3: string;
     link_source_add4: string;
     link_source_add5: string;
+    link_method?: string;       // edi_ai_link only: AI / USER / EXACT
+    link_confidence?: string;   // edi_ai_link only
 }
 
 export interface SearchQuery {
     searchString: string;
     messageSender: string;
+    exact?: boolean;          // Settings page: exact match instead of "contains"
     category:string;
     subcategory: string;
     sourceName:string;
@@ -43,6 +46,7 @@ export interface LinkPageModel {
 
 export interface SettingPageModel {
     errormessage: string;
+    table?: string;             // edi_link or edi_ai_link - the table the list came from
     searchQuery: SearchQuery;
     pageQuery: PageQuery;
     records: Tbl_edi_link[]

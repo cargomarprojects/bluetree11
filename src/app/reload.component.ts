@@ -42,12 +42,12 @@ export class ReloadComponent {
       this.router.navigate(['login'], { replaceUrl: true });
       return;
     }
-    
-    var menuid = this.gs.getURLParamFromString(url,'menuid');
-    if ( menuid != '') {
-      var title  = this.gs.getTitle(menuid);
-      if ( title != '') {
-        this.titleService.setTitle(title);    
+
+    var menuid = this.gs.getURLParamFromString(url, 'menuid');
+    if (menuid != '') {
+      var title = this.gs.getTitle(menuid);
+      if (title != '') {
+        this.titleService.setTitle(title);
       }
     }
 

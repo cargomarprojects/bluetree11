@@ -22,6 +22,7 @@ export class SettingPageComponent implements OnInit {
     records$: Observable<Tbl_edi_link[]>;
     pageQuery$: Observable<PageQuery>;
     searchQuery$: Observable<SearchQuery>;
+    table$: Observable<string>;
 
     constructor(
         private route: ActivatedRoute,
@@ -41,6 +42,7 @@ export class SettingPageComponent implements OnInit {
         
         this.records$ = this.mainservice.data$.pipe(map(res => res.records));
         this.searchQuery$ = this.mainservice.data$.pipe(map(res => res.searchQuery));
+        this.table$ = this.mainservice.data$.pipe(map(res => res.table));
         this.pageQuery$ = this.mainservice.data$.pipe(map(res => res.pageQuery));
         this.errorMessage$ = this.mainservice.data$.pipe(map(res => res.errormessage));
     }

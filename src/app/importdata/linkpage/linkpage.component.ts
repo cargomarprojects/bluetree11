@@ -9,6 +9,7 @@ import { Tbl_edi_link, vm_tbl_edi_link } from '../models/tbl_edi_link';
 import { SearchQuery } from '../models/tbl_edi_link';
 import { PageQuery } from '../../shared/models/pageQuery';
 import { LinkPageService } from '../services/linkpage.service';
+import { ShipDataPageService } from '../services/shipdatapage.service';
 
 @Component({
     selector: 'app-linkpage',
@@ -17,6 +18,7 @@ import { LinkPageService } from '../services/linkpage.service';
 export class LinkPageComponent implements OnInit {
 
     @Input() mrecord: Tbl_edi_link;
+    @Input() aiMode: boolean = false;   // save into edi_ai_link instead of edi_link
     @Output() ModifiedRecords = new EventEmitter<any>();
 
     errorMessage$: Observable<string>;
@@ -28,7 +30,8 @@ export class LinkPageComponent implements OnInit {
         private route: ActivatedRoute,
         private location: Location,
         public gs: GlobalService,
-        public mainservice: LinkPageService
+        public mainservice: LinkPageService,
+        private shipservice: ShipDataPageService
     ) {
     }
 
@@ -36,6 +39,15 @@ export class LinkPageComponent implements OnInit {
         this.gs.checkAppVersion();
         this.mainservice.init(this.route.snapshot.queryParams, this.mrecord);
         this.initPage();
+    }
+
+    // incoming EDI address lines of the value being mapped (shipper / consignee / notify), one per line
+    get sourceAddress(): string {
+        if (!this.mrecord)
+            return '';
+        return [this.mrecord.link_source_add1, this.mrecord.link_source_add2, this.mrecord.link_source_add3,
+        this.mrecord.link_source_add4, this.mrecord.link_source_add5]
+            .filter(x => !this.gs.isBlank(x)).join(String.fromCharCode(10));
     }
 
     initPage() {
@@ -61,6 +73,28 @@ export class LinkPageComponent implements OnInit {
     LinkData(_rec: Tbl_edi_link) {
 
         if (!confirm("Assign The Current Selected Name "+_rec.link_target_name )) {
+            return;
+        }
+
+        if (this.aiMode) {
+            const SearchData = {
+                ...this.gs.UserInfo,
+                SENDER: this.mrecord.link_messagesender.toString(),
+                CATEGORY: this.mrecord.link_category.toString(),
+                SUBCATEGORY: this.mrecord.link_subcategory.toString(),
+                SOURCE_NAME: this.mrecord.link_source_name.toString(),
+                SOURCE_ADDR1: this.gs.isBlank(this.mrecord.link_source_add1) ? '' : this.mrecord.link_source_add1.toString(),
+                TARGET_ID: _rec.link_target_id,
+                TARGET_NAME: _rec.link_target_name
+            };
+            this.shipservice.LinkSaveAi(SearchData).subscribe(response => {
+                this.mrecord.link_status = "YES";
+                if (this.ModifiedRecords != null)
+                    this.ModifiedRecords.emit({ saction: 'CLOSE' });
+            }, error => {
+                this.mainservice.record.errormessage = this.gs.getError(error);
+                alert(this.mainservice.record.errormessage);
+            });
             return;
         }
 

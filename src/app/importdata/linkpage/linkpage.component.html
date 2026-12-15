@@ -6,7 +6,7 @@
 <div *ngIf="errorMessage$ | async" class="alert alert-danger">
     {{errorMessage$ | async}}
 </div>
-<app-linkpage-header [_query]="searchQuery$ | async" (searchEvents)="searchEvents($event)">
+<app-linkpage-header [_query]="searchQuery$ | async" [sourceAddress]="sourceAddress" (searchEvents)="searchEvents($event)">
 </app-linkpage-header>
 
 <App-Page2 [_pageQuery]="pageQuery$ | async" (pageEvents)="pageEvents($event)"></App-Page2>

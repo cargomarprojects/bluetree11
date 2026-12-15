@@ -17,6 +17,8 @@ export class LinkPageHeaderComponent implements OnInit {
     this.searchQuery = Object.assign({}, value);
   }
 
+  @Input() sourceAddress: string = '';
+
   @Output() searchEvents = new EventEmitter<any>();
 
   constructor(public gs: GlobalService,

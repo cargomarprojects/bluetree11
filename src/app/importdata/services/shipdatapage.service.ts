@@ -322,4 +322,18 @@ export class ShipDataPageService {
         return this.http2.post<any>(this.gs.baseUrl + '/api/ImportData/shipdatapage/TransferData', SearchData, this.gs.headerparam2('authorized'));
     }
 
+    // AI-mapping path (DOCAI/AI senders, branch switch AI-EDI-MAPPING = Y)
+    IsAiMappingEnabled(SearchData: any) {
+        return this.http2.post<any>(this.gs.baseUrl + '/api/ImportData/shipdatapage/IsAiMappingEnabled', SearchData, this.gs.headerparam2('authorized'));
+    }
+    TransferDataAi(SearchData: any) {
+        return this.http2.post<any>(this.gs.baseUrl + '/api/ImportData/shipdatapage/TransferDataAi', SearchData, this.gs.headerparam2('authorized'));
+    }
+    MissingListAi(SearchData: any) {
+        return this.http2.post<any>(this.gs.baseUrl + '/api/ImportData/shipdatapage/MissingListAi', SearchData, this.gs.headerparam2('authorized'));
+    }
+    LinkSaveAi(SearchData: any) {
+        return this.http2.post<any>(this.gs.baseUrl + '/api/ImportData/shipdatapage/LinkSaveAi', SearchData, this.gs.headerparam2('authorized'));
+    }
+
 }

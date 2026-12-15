@@ -27,6 +27,52 @@ export class MissingDataPageComponent implements OnInit {
     searchString: string;
     searchCategory: string = 'NA';
     chkall: boolean = false;
+    aiMode: boolean = false;      // true = list/link against edi_ai_link (DOCAI/AI master, branch switch on)
+    aiChecked: boolean = false;
+    pageNo: number = 1;
+    pageSize: number = 20;
+    totalRows: number = 0;
+    allRecords: Tbl_edi_link[] = [];   // edi_link list is fetched whole and paged on screen
+    aiStandalone: boolean = false;   // AI list was opened by sender (no shipment selected)
+    aiSender: string = '';
+
+    get totalPages(): number {
+        return Math.max(1, Math.ceil(this.totalRows / this.pageSize));
+    }
+
+    PageSizeChanged() {
+        this.pageNo = 1;
+        if (this.aiMode)
+            this.ListAi();
+        else
+            this.ShowPage();
+    }
+
+    GoPage(n: number) {
+        if (n < 1 || n > this.totalPages || n == this.pageNo)
+            return;
+        this.pageNo = n;
+        if (this.aiMode)
+            this.ListAi();
+        else
+            this.ShowPage();
+    }
+
+    ShowPage() {
+        this.totalRows = this.allRecords.length;
+        if (this.pageNo > this.totalPages)
+            this.pageNo = this.totalPages;
+        this.records = this.allRecords.slice((this.pageNo - 1) * this.pageSize, this.pageNo * this.pageSize);
+    }
+
+    // Which mapping table this page is listing / saving to (shown in the header). Empty until the check has finished.
+    get mappingTable(): string {
+        if (this.aiMode)
+            return 'edi_ai_link';
+        if (this.aiChecked)
+            return 'edi_link';
+        return '';
+    }
     origin: string;
 
     menuid: string;
@@ -88,7 +134,83 @@ export class MissingDataPageComponent implements OnInit {
             this.searchstring_ctrl.focus();
     }
 
-    List(action: string = '') {
+    // Which source to list:
+    //  - opened for one shipment: DOCAI/AI master with the branch AI switch on -> edi_ai_link, anything else -> edi_link;
+    //  - opened without a shipment (or Validate): decided by the Sender box - DOCAI/AI with the branch switch on -> edi_ai_link
+    //    (pending DOCAI/AI shipments), any other sender / blank -> original edi_link list, unchanged.
+    List(action: string = '', keepPage: boolean = false) {
+        if (!keepPage)
+            this.pageNo = 1;
+        const standalone = this.gs.isBlank(this.mbl_pkid) || action == 'VALIDATE';
+
+        if (!standalone && this.aiChecked) {
+            if (this.aiMode)
+                this.ListAi();
+            else
+                this.ListEdiLink(action);
+            return;
+        }
+
+        const sender = this.gs.isBlank(this.searchSender) ? '' : this.searchSender.trim().toUpperCase();
+        if (standalone && sender != 'DOCAI' && sender != 'AI') {
+            this.aiMode = false;
+            this.aiChecked = true;
+            this.ListEdiLink(action);
+            return;
+        }
+
+        const probe = { ...this.gs.UserInfo, MASTERID: standalone ? '' : this.mbl_pkid, SENDER: standalone ? sender : '', REC_BRANCH_CODE: this.gs.branch_code };
+        this.mainservice.IsAiMappingEnabled(probe).subscribe(response => {
+            this.aiMode = response.retvalue == true;
+            this.aiChecked = true;
+            this.aiStandalone = standalone;
+            this.aiSender = sender;
+            if (this.aiMode)
+                this.ListAi();
+            else
+                this.ListEdiLink(action);
+        }, () => {
+            this.aiMode = false;
+            this.aiChecked = true;
+            this.ListEdiLink(action);
+        });
+    }
+
+    ListAi() {
+        const SearchData = {
+            ...this.gs.UserInfo,
+            MASTERID: this.aiStandalone ? '' : this.mbl_pkid,
+            SENDER: this.aiStandalone ? this.aiSender : '',
+            REC_BRANCH_CODE: this.gs.branch_code,
+            CATEGORY: this.gs.isBlank(this.searchCategory) ? '' : this.searchCategory,
+            SEARCHSTRING: this.gs.isBlank(this.searchString) ? '' : this.searchString,
+            PAGENO: this.pageNo.toString(),
+            PAGESIZE: this.pageSize.toString()
+        };
+        this.mainservice.MissingListAi(SearchData).subscribe(response => {
+            this.totalRows = response.rows || 0;
+            this.records = (response.list || [])
+                .map((x: any) => <Tbl_edi_link>{
+                    link_pkid: '',
+                    link_messagesender: x.sender,
+                    link_category: x.category,
+                    link_subcategory: x.sub_category,
+                    link_source_code: '',
+                    link_source_name: x.value,
+                    link_source_add1: x.address,
+                    link_source_add2: x.address2,
+                    link_source_add3: x.address3,
+                    link_source_add4: x.address4,
+                    link_source_add5: x.address5,
+                    link_status: 'NO'
+                });
+        }, error => {
+            this.errorMessage = this.gs.getError(error)
+            alert(this.errorMessage);
+        });
+    }
+
+    ListEdiLink(action: string = '') {
         var SearchData = this.gs.UserInfo;
         if (this.gs.isBlank(this.searchSender))
             SearchData.SENDER = '';
@@ -111,7 +233,8 @@ export class MissingDataPageComponent implements OnInit {
         else
             SearchData.MASTERID = this.mbl_pkid;
         this.mainservice.MissingList(SearchData).subscribe(response => {
-            this.records = response.list;
+            this.allRecords = response.list || [];
+            this.ShowPage();
 
         }, error => {
             this.errorMessage = this.gs.getError(error)

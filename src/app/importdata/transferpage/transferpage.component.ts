@@ -135,22 +135,32 @@ export class TransferPageComponent implements OnInit {
     SearchData.REC_BRANCH_CODE = this.branch_code;
     SearchData.DUP_CHK_ONLY = "N";
     SearchData.CHK_MBL_DUP = chkMblDup == true ? "Y" : "N";
-    this.mainservice.TransferData(SearchData).subscribe(response => {
-      if (response.retvalue == true) {
-        if (response.warningmsg.trim().length > 0) {
-          if (confirm(response.warningmsg)) {
-            this.TransferData(false);
+    const run = (useAi: boolean) => {
+      const call = useAi ? this.mainservice.TransferDataAi(SearchData) : this.mainservice.TransferData(SearchData);
+      call.subscribe(response => {
+        if (response.retvalue == true) {
+          if (response.warningmsg.trim().length > 0) {
+            if (confirm(response.warningmsg)) {
+              this.TransferData(false);
+            }
+          } else {
+            if (this.ModifiedRecords != null)
+              this.ModifiedRecords.emit({ saction: 'CLOSE' });
           }
-        } else {
-          if (this.ModifiedRecords != null)
-            this.ModifiedRecords.emit({ saction: 'CLOSE' });
         }
-      }
 
-    }, error => {
-      this.errorMessage = this.gs.getError(error)
-      alert(this.errorMessage);
-    });
+      }, error => {
+        this.errorMessage = this.gs.getError(error)
+        alert(this.errorMessage);
+      });
+    };
+
+    // DOCAI / AI shipments use AI mapping only when the branch switch is on; everything else (and any failure) = old flow
+    if (this.mrecord.messagesender == 'DOCAI' || this.mrecord.messagesender == 'AI') {
+      this.mainservice.IsAiMappingEnabled(SearchData).subscribe(r => run(r.retvalue == true), () => run(false));
+    } else {
+      run(false);
+    }
   }
 
   Close() {
