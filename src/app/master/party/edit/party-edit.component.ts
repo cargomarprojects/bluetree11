@@ -152,7 +152,7 @@ export class PartyEditComponent implements OnInit {
           this.record.gen_short_name = this.ms_name;
           this.record.gen_name = this.ms_name;
         }
-        if (this.ms_type == "SHIPPER" || this.ms_type == "CONSIGNEE" || this.ms_type == "NOTIFY")
+        if (this.ms_type == "SHIPPER" || this.ms_type == "CONSIGNEE" || this.ms_type == "NOTIFY" || this.ms_type == "DEST PARTY")
           this.LoadMissingData();
       }
     }

@@ -19,6 +19,7 @@ export class LinkPageComponent implements OnInit {
 
     @Input() mrecord: Tbl_edi_link;
     @Input() aiMode: boolean = false;   // save into edi_ai_link instead of edi_link
+    private readonly NA_PARTY_ID = '3FF21926-A169-4726-B33D-4FFD01C59B46';   // N/A party: not a valid link target in the AI flow
     @Output() ModifiedRecords = new EventEmitter<any>();
 
     errorMessage$: Observable<string>;
@@ -52,7 +53,9 @@ export class LinkPageComponent implements OnInit {
 
     initPage() {
         
-        this.records$ = this.mainservice.data$.pipe(map(res => res.records));
+        this.records$ = this.mainservice.data$.pipe(map(res => this.aiMode
+            ? (res.records || []).filter(x => (x.link_target_id || '').toString().toUpperCase() != this.NA_PARTY_ID)
+            : res.records));
         this.searchQuery$ = this.mainservice.data$.pipe(map(res => res.searchQuery));
         this.pageQuery$ = this.mainservice.data$.pipe(map(res => res.pageQuery));
         this.errorMessage$ = this.mainservice.data$.pipe(map(res => res.errormessage));

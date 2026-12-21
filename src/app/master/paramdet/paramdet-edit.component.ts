@@ -21,7 +21,7 @@ export class ParamDetEditComponent implements OnInit {
 
   record: TBL_MAST_PARAM = <TBL_MAST_PARAM>{};
 
-  // 24-05-2019 Created By Joy  
+  // 24-05-2019 Created By Joy
 
   pkid: string;
   menuid: string;
@@ -372,7 +372,21 @@ export class ParamDetEditComponent implements OnInit {
         this.errorMessage = "Master Prefix Should be 3 Characters";
         return false;
       }
+      if (Name4.trim().length <= 0) {
+        this.errorMessage = "Full Name Cannot be Emty";
+        this.record.param_name4 = this.record.param_name1;
+        return false;
+      }
     }
+
+    if (this.menu_param == "SEA CARRIER") {
+      if (Name4.trim().length <= 0) {
+        this.errorMessage = "Full Name Cannot be Emty";
+        this.record.param_name4 = this.record.param_name1;
+        return false;
+      }
+    }
+
 
     return true;
   }
@@ -460,10 +474,11 @@ export class ParamDetEditComponent implements OnInit {
       this.name1 = "Sea Carrier ";
       this.name2 = "SCAC Code";
       this.name3 = "Tracking Web";
+      this.name4 = "Full Name";
 
       this.bname2 = true;
       this.bname3 = true;
-
+      this.bname4 = true;
 
       // code Len = 4
     }
@@ -473,12 +488,13 @@ export class ParamDetEditComponent implements OnInit {
       this.name1 = "Air Carrier";
       this.name2 = "Master Prefix";
       this.name3 = "Tracking Web";
+      this.name4 = "Full Name";
 
       this.bname2 = true;
       this.bname3 = true;
+      this.bname4 = true;
 
     }
-
 
 
   }

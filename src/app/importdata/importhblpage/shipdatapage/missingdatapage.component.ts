@@ -272,7 +272,7 @@ export class MissingDataPageComponent implements OnInit {
     addtomaster(_rec: Tbl_edi_link) {
         let sDesc: string = _rec.link_source_name;
         sDesc = sDesc.replace(',', '#');
-        if (_rec.link_subcategory == "SHIPPER" || _rec.link_subcategory == "CONSIGNEE" || _rec.link_subcategory == "NOTIFY" || _rec.link_subcategory == "AGENT")
+        if (_rec.link_subcategory == "SHIPPER" || _rec.link_subcategory == "CONSIGNEE" || _rec.link_subcategory == "NOTIFY" || _rec.link_subcategory == "DEST PARTY" || _rec.link_subcategory == "AGENT")
             this.AddToAddressbook(_rec.link_subcategory, _rec.link_messagesender, sDesc);
         else if (_rec.link_subcategory == "SEA CARRIER")
             this.AddToParamDet(this.gs.MENU_SEA_CARRIER, _rec.link_subcategory, sDesc);
