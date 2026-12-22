@@ -49,6 +49,10 @@ export class PayrolldetImportComponent implements OnInit {
     bucketname: string = '';
     missingnames: string = '';
     base64Pdf: string = '';
+    UserList: any[] = [];
+    doc_emp_name: string = '';
+    assigned_id: string = '';
+    assigned_name: string = '';
 
     constructor(
         private modalconfig: NgbModalConfig,
@@ -89,7 +93,7 @@ export class PayrolldetImportComponent implements OnInit {
             this.filetype = '';
             this.filedisplayname = '';
             this.bucketname = '';
-            
+
             if (response.files_id) {
                 this.filename = this.gs.FS_APP_FOLDER + response.files_path + response.files_id;
                 this.filetype = response.filestype;
@@ -113,6 +117,15 @@ export class PayrolldetImportComponent implements OnInit {
         //     this._remarks = this._remarks.toUpperCase();
     }
 
+    OnChange(field: string) {
+
+        if (field == 'assigned_id') {
+            var REC = this.UserList.find(rec => rec.id == this.assigned_id);
+            if (REC != null) {
+                this.assigned_name = REC.name;
+            }
+        }
+    }
 
     Save() {
 
@@ -167,4 +180,9 @@ export class PayrolldetImportComponent implements OnInit {
         }
     }
 
+    UpdateAssignTo() {
+
+    }
+
+      
 }

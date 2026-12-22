@@ -378,4 +378,6 @@ export class PayrollDetService {
     GenerateARAPRecord(SearchData: any) {
         return this.http2.post<any>(this.gs.baseUrl + '/api/USAccounts/Invoice/GenerateARAPRecord', SearchData, this.gs.headerparam2('authorized'));
     }
+ 
+
 }
