@@ -45,7 +45,7 @@
                                         <tbody class="page-body-tbody">
                                             <tr *ngFor="let rec of RecordList"
                                                 (mousedown)="mainservice.selectRowId(rec.cpd_emp_doc_name)"
-                                                [class.selected]="rec.cpd_emp_doc_name == mainservice.getRowId()">
+                                                [class.selected]="rec.cpd_emp_doc_name == mainservice.getRowId()" (click)="LoadMapping(rec)">
                                                 <td>{{rec.cpd_emp_doc_name}}</td>
                                                 <td>{{rec.cpl_medical | number : '1.2-2'}} </td>
                                                 <td>{{rec.cpl_fica | number : '1.2-2'}} </td>
@@ -58,7 +58,7 @@
                                                 <td>{{rec.EMPLY_CONTRIBUTION | number : '1.2-2'}} </td>
                                                 <td>{{rec.EMPLR_CONTRIBUTION | number : '1.2-2'}} </td>
                                                 <td>{{rec.cpl_net_pay | number : '1.2-2'}}</td>
-                                                <td>{{rec.cpd_emp_name}}</td>
+                                                <td  class='hlink2' >{{rec.cpd_emp_name}}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -68,19 +68,21 @@
                                         <label class="col-1 col-form-label col-form-label-sm">Name</label>
                                         <div class="col-3">
                                             <input class="form-control form-control-sm" type="text"
-                                                [(ngModel)]="doc_emp_name" maxlength="60" disabled />
+                                                [(ngModel)]="doc_empname" maxlength="60" disabled />
                                         </div>
-                                        <label class="col-3 col-form-label col-form-label-sm">Assigned Payroll Name </label>
+                                        <label class="col-3 col-form-label col-form-label-sm">Assign Payroll Name
+                                        </label>
                                         <div class="col-3">
-                                            <select class="form-control form-control-sm" [(ngModel)]="assigned_id"
-                                                (change)="OnChange('assigned_id')">
-                                                <option *ngFor="let rec of UserList" [value]="rec.id">{{rec.code}}
+                                            <select class="form-control form-control-sm" [(ngModel)]="assigned_empid"
+                                                (change)="OnChange('assigned_empid')">
+                                                <option *ngFor="let rec of EmpList" [value]="rec.cpd_emp_id">
+                                                    {{rec.cpd_emp_name}}
                                                 </option>
                                             </select>
                                         </div>
                                         <div class="col-2">
                                             <button class="btn btn-success btn-sm"
-                                                (click)="UpdateAssignTo()">Save</button>
+                                                (click)="SaveAssignTo()">Update</button>
                                         </div>
                                     </div>
                                 </div>

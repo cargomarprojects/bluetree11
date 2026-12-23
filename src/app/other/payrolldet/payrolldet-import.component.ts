@@ -49,10 +49,11 @@ export class PayrolldetImportComponent implements OnInit {
     bucketname: string = '';
     missingnames: string = '';
     base64Pdf: string = '';
-    UserList: any[] = [];
-    doc_emp_name: string = '';
-    assigned_id: string = '';
-    assigned_name: string = '';
+    EmpList: any[] = [];
+    doc_empname: string = '';
+    doc_emp_rowid: string = '';
+    assigned_empid: string = '';
+    assigned_empname: string = '';
 
     constructor(
         private modalconfig: NgbModalConfig,
@@ -104,7 +105,7 @@ export class PayrolldetImportComponent implements OnInit {
 
             this.RecordList = <Tbl_Cargo_Payrolldet[]>response.list;
             this.missingnames = response.missingnames;
-
+            this.EmpList = <Tbl_Cargo_Payrolldet[]>response.emplist;
             this.modal = this.modalservice.open(payrollmodal, { windowClass: 'large-modal', centered: true });
         }, error => {
             alert(this.gs.getError(error));
@@ -119,14 +120,20 @@ export class PayrolldetImportComponent implements OnInit {
 
     OnChange(field: string) {
 
-        if (field == 'assigned_id') {
-            var REC = this.UserList.find(rec => rec.id == this.assigned_id);
+        if (field == 'assigned_empid') {
+            var REC = this.EmpList.find(rec => rec.cpd_emp_id == this.assigned_empid);
             if (REC != null) {
-                this.assigned_name = REC.name;
+                this.assigned_empname = REC.cpd_emp_name;
             }
         }
     }
 
+    LoadMapping(_rec: Tbl_Cargo_Payrolldet) {
+        this.doc_empname = _rec.cpd_emp_doc_name;
+        this.doc_emp_rowid = _rec.cpd_pkid;
+        this.assigned_empid = _rec.cpd_emp_id;
+        this.assigned_empname = _rec.cpd_emp_name;
+    }
     Save() {
 
 
@@ -180,9 +187,34 @@ export class PayrolldetImportComponent implements OnInit {
         }
     }
 
-    UpdateAssignTo() {
+    SaveAssignTo() {
 
+        if (this.gs.isBlank(this.doc_empname)) {
+            alert('Name not found');
+            return;
+        }
+
+        var SearchData = this.gs.UserInfo;
+        SearchData.ASSIGNED_ID = this.assigned_empid;
+        SearchData.ASSIGNED_NAME = this.assigned_empname == 'NIL' ? '' : this.assigned_empname;
+        SearchData.ROW_ID = this.doc_emp_rowid;
+        SearchData.DOC_NAME = this.doc_empname;
+        this.mainservice.SaveAssignTo(SearchData)
+            .subscribe(response => {
+                if (response.retvalue) {
+                    var REC = this.RecordList.find(rec => rec.cpd_pkid == this.doc_emp_rowid);
+                    if (REC != null) {
+                        REC.cpd_emp_id = this.assigned_empid
+                        REC.cpd_emp_name = this.assigned_empname == 'NIL' ? '' : this.assigned_empname;
+                    }
+                }
+                this.assigned_empid = '';
+                this.assigned_empname = '';
+                this.doc_emp_rowid = '';
+                this.doc_empname = '';
+            }, error => {
+                alert(this.gs.getError(error));
+            });
     }
 
-      
 }

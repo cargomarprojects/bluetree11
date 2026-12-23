@@ -292,9 +292,9 @@ export class PayrollDetService {
         let editRecords = totalRecords - newRecords;
         let _msg = "Generate Invoices?\n";
         if (newRecords > 0)
-            _msg += "Adding "+  newRecords.toString() + " Records\n";
+            _msg += "Adding " + newRecords.toString() + " Records\n";
         if (editRecords > 0)
-            _msg += "Modifying "+ editRecords.toString() +" Records\n";
+            _msg += "Modifying " + editRecords.toString() + " Records\n";
         // _msg += "Do you want to continue?";
 
         if (!confirm(_msg)) {
@@ -378,6 +378,9 @@ export class PayrollDetService {
     GenerateARAPRecord(SearchData: any) {
         return this.http2.post<any>(this.gs.baseUrl + '/api/USAccounts/Invoice/GenerateARAPRecord', SearchData, this.gs.headerparam2('authorized'));
     }
- 
+    
+    SaveAssignTo(SearchData: any) {
+        return this.http2.post<any>(this.gs.baseUrl + '/api/Other/PayrollDet/SaveAssignTo', SearchData, this.gs.headerparam2('authorized'));
+    }
 
 }
