@@ -27,6 +27,7 @@ export interface Tbl_Cargo_Payroll_Llm {
 export interface SearchQuery {
     fromdate: string;
     todate: string;
+    mbl_refno:string;
     searchString: string;
 }
 

@@ -34,6 +34,7 @@ import { WireTransferedEditComponent } from './wiretransfered/edit/wiretransfere
 import { FormsComponent } from './forms/forms.component';
 import { FormsEditComponent } from './forms/edit/forms-edit.component';
 import { PayrollTaxComponent } from './payrolltax/payrolltax.component';
+import { PayrolltaxDetComponent } from './payrolltax/det/payrolltaxdet.component';
 
 const routes: Routes = [
   { path: 'GeneralPage', component: OthGeneralComponent },
@@ -67,6 +68,7 @@ const routes: Routes = [
   { path: 'FormsUploadPage', component: FormsComponent },
   { path: 'FormsUploadEditPage', component: FormsEditComponent },
   { path: 'PayrollTaxPage', component: PayrollTaxComponent },
+  { path: 'PayrollTaxdetPage', component: PayrolltaxDetComponent },
 ];
 
 @NgModule({

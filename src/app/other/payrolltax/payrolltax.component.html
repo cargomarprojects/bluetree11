@@ -25,6 +25,10 @@
         <tbody class="page-body-tbody">
             <tr *ngFor="let rec of records$ | async" (mousedown)="mainservice.selectRowId(rec.cpl_date)"
                 [class.selected]="rec.cpl_date == mainservice.getRowId()">
+                <!-- <td>
+                    <a class='hlink' [routerLink]="['/Silver.Other.Trans/PayrollTaxdetPage']"
+                        [queryParams]="{appid : this.gs.appid ,menuid: this.mainservice.menuid,pkid: '', refno: rec.cpl_ref_no, payrolldate: rec.cpl_date,origin: 'oth-payrolltaxdet-page',mode:'EDIT'}">{{rec.cpl_ref_no}}</a>
+                </td> -->
                 <td>{{rec.cpl_ref_no}}</td>
                 <td>{{rec.cpl_ref_date | date : gs.FRONTEND_DATEFORMAT }}</td>
                 <td>{{rec.cpl_date | date : gs.FRONTEND_DATEFORMAT }}</td>
