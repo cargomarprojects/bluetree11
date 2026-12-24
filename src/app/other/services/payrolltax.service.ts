@@ -29,6 +29,12 @@ export class PayrollTaxService {
         private gs: GlobalService
     ) { }
 
+    public selectRowId(id: string) {
+        this.record.selectedId = id;
+    }
+    public getRowId() {
+        return this.record.selectedId;
+    }
     public ClearInit() {
         this.record = <PayrollTaxModel>{
             selectedId: '',
@@ -68,6 +74,7 @@ export class PayrollTaxService {
         };
 
         this.mdata$.next(this.record);
+        this.title = this.gs.getTitle(this.menuid);
         this.initlialized = true;
     }
 

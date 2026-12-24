@@ -17,13 +17,14 @@
     <table class="table  table-hover table-sm">
         <thead class="page-body-thead">
             <tr>
-                <th>REF.NO</th>
-                <th>REF.DATE</th>
-                <th>PAYROLL.DATE</th>
+                <th style="width: 20%;">REF.NO</th>
+                <th style="width: 20%;">REF.DATE</th>
+                <th style="width: 60%;">PAYROLL.DATE</th>
             </tr>
         </thead>
         <tbody class="page-body-tbody">
-            <tr *ngFor="let rec of records$ | async">
+            <tr *ngFor="let rec of records$ | async" (mousedown)="mainservice.selectRowId(rec.cpl_date)"
+                [class.selected]="rec.cpl_date == mainservice.getRowId()">
                 <td>{{rec.cpl_ref_no}}</td>
                 <td>{{rec.cpl_ref_date | date : gs.FRONTEND_DATEFORMAT }}</td>
                 <td>{{rec.cpl_date | date : gs.FRONTEND_DATEFORMAT }}</td>
