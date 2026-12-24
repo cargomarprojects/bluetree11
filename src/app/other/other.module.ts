@@ -65,6 +65,9 @@ import { FormsComponent } from './forms/forms.component';
 import { FormsHeaderComponent } from './forms/forms-header.component';
 import { FormsEditComponent } from './forms/edit/forms-edit.component';
 
+import { PayrollTaxComponent } from './payrolltax/payrolltax.component';
+import { PayrollTaxHeaderComponent } from './payrolltax/payrolltax-header.component';
+
 @NgModule({
   declarations: [
     OthGeneralComponent,
@@ -112,7 +115,9 @@ import { FormsEditComponent } from './forms/edit/forms-edit.component';
     FormsComponent,
     FormsHeaderComponent,
     FormsEditComponent,
-    PayrolldetImportComponent
+    PayrolldetImportComponent,
+    PayrollTaxComponent,
+    PayrollTaxHeaderComponent
   ],
   imports: [
     SharedModule,    

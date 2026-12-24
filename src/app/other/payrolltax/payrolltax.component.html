@@ -1,0 +1,37 @@
+<div class="page-header">
+    <div class="row  align-items-center justify-content-left p-1">
+        <label class="mr-1">{{mainservice.title}}</label>
+        <button class="btn btn-primary btn-sm mr-1" (click)="Close()">Return</button>
+    </div>
+</div>
+
+<div *ngIf="errorMessage$ | async" class="alert alert-danger">
+    {{errorMessage$ | async}}
+</div>
+
+<app-payrolltax-header [_query]="searchQuery$ | async" (searchEvents)="searchEvents($event)"></app-payrolltax-header>
+
+<App-Page2 [_pageQuery]="pageQuery$ | async" (pageEvents)="pageEvents($event)"></App-Page2>
+
+<div class="page-body table-responsive table-bordered">
+    <table class="table  table-hover table-sm">
+        <thead class="page-body-thead">
+            <tr>
+                <th>REF.NO</th>
+                <th>REF.DATE</th>
+                <th>PAYROLL.DATE</th>
+            </tr>
+        </thead>
+        <tbody class="page-body-tbody">
+            <tr *ngFor="let rec of records$ | async">
+                <td>{{rec.cpl_ref_no}}</td>
+                <td>{{rec.cpl_ref_date | date : gs.FRONTEND_DATEFORMAT }}</td>
+                <td>{{rec.cpl_date | date : gs.FRONTEND_DATEFORMAT }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<App-Page2 [_pageQuery]="pageQuery$ | async" (pageEvents)="pageEvents($event)"></App-Page2>
+
+<br />

@@ -8,8 +8,8 @@ import { MessengerSlipComponent } from './messengerslip/messengerslip.component'
 import { MessengerSlipEditComponent } from './messengerslip/edit/messengerslip-edit.component';
 import { MessengerSlipListComponent } from '../other/messengerslip/messengerslip-list.component';
 
-import {ApprovedPageEditComponent } from './approvedpage/edit/approvedpage-edit.component';
-import {ApprovedPageListComponent } from './approvedpage/approvedpage-list.component';
+import { ApprovedPageEditComponent } from './approvedpage/edit/approvedpage-edit.component';
+import { ApprovedPageListComponent } from './approvedpage/approvedpage-list.component';
 import { ApprovedPageComponent } from '../other/approvedpage/approvedpage.component';
 import { DeliveryOrderComponent } from '../other/deliveryorder/deliveryorder.component';
 import { DeliveryOrderListComponent } from '../other/deliveryorder/deliveryorder-list.component';
@@ -24,7 +24,7 @@ import { MblUsageComponent } from './mblusage/mblusage.component';
 import { MlbUsageEditComponent } from './mblusage/mblusage-edit.component';
 import { GenFileUploadComponent } from './genfileupload/genfileupload.component';
 import { GenFileUploadEditComponent } from './genfileupload/genfileupload-edit.component';
-import {  PayrollDetComponent } from './payrolldet/payrolldet.component';
+import { PayrollDetComponent } from './payrolldet/payrolldet.component';
 import { PayrollDetEditComponent } from './payrolldet/payrolldet-edit.component';
 
 import { PreSetMsgComponent } from './presetmsg/presetmsg.component';
@@ -33,38 +33,40 @@ import { WireTransferedComponent } from './wiretransfered/wiretransfered.compone
 import { WireTransferedEditComponent } from './wiretransfered/edit/wiretransfered-edit.component';
 import { FormsComponent } from './forms/forms.component';
 import { FormsEditComponent } from './forms/edit/forms-edit.component';
+import { PayrollTaxComponent } from './payrolltax/payrolltax.component';
 
 const routes: Routes = [
-  { path : 'GeneralPage', component : OthGeneralComponent },
-  { path : 'OthGeneralEditPage', component : OthGeneralEditComponent },
-  { path : 'TrackingPage', component : OthTrackingPageComponent },
-  { path : 'MessengerSlip', component : MessengerSlipComponent },
-  { path : 'MessengerSlipEdit', component : MessengerSlipEditComponent },
-  { path : 'MessengerSlipList', component : MessengerSlipListComponent },
-  { path : 'ApprovedPageEdit', component : ApprovedPageEditComponent },
-  { path : 'ApprovedPageList', component : ApprovedPageListComponent },
-  { path : 'ApprovedPage', component : ApprovedPageComponent },
-  { path : 'DeliveryOrderPage', component : DeliveryOrderComponent },
-  { path : 'DeliveryOrderList', component : DeliveryOrderListComponent },
-  { path : 'DeliveryOrderEdit', component : DeliveryOrderEditComponent },
-  { path : 'GeneralExpensePage', component : OthGeneralExpenseComponent },
-  { path : 'OthGeneralExpenseEditPage', component : OthGeneralExpenseEditComponent },
-  { path : 'LockUnlockPage', component : LockUnlockComponent },
-  { path : 'AlertLogPage', component : AlertLogPageComponent },
-  { path : 'OBLReleasedPage', component : OblReleaseComponent },
-  { path : 'OBLReleasedEditPage', component : OblReleaseEditComponent },
-  { path : 'OBLMBLUsagePage', component : MblUsageComponent },
-  { path : 'MblUsageEditPage', component : MlbUsageEditComponent },
-  { path : 'GeneralFileUploadPage', component : GenFileUploadComponent },
-  { path : 'GeneralFileUploadEditPage', component : GenFileUploadEditComponent  },
-  { path : 'PayrollPage', component : PayrollDetComponent  },
-  { path : 'PayrollEditPage', component : PayrollDetEditComponent },
-  { path : 'SystemMessagePage', component : PreSetMsgComponent },
-  { path : 'SystemMessageEditPage', component : PreSetMsgEditComponent },
-  { path : 'WireTransferPage', component : WireTransferedComponent },
-  { path : 'WireTransferEditPage', component : WireTransferedEditComponent },
-  { path : 'FormsUploadPage', component : FormsComponent },
-  { path : 'FormsUploadEditPage', component : FormsEditComponent },
+  { path: 'GeneralPage', component: OthGeneralComponent },
+  { path: 'OthGeneralEditPage', component: OthGeneralEditComponent },
+  { path: 'TrackingPage', component: OthTrackingPageComponent },
+  { path: 'MessengerSlip', component: MessengerSlipComponent },
+  { path: 'MessengerSlipEdit', component: MessengerSlipEditComponent },
+  { path: 'MessengerSlipList', component: MessengerSlipListComponent },
+  { path: 'ApprovedPageEdit', component: ApprovedPageEditComponent },
+  { path: 'ApprovedPageList', component: ApprovedPageListComponent },
+  { path: 'ApprovedPage', component: ApprovedPageComponent },
+  { path: 'DeliveryOrderPage', component: DeliveryOrderComponent },
+  { path: 'DeliveryOrderList', component: DeliveryOrderListComponent },
+  { path: 'DeliveryOrderEdit', component: DeliveryOrderEditComponent },
+  { path: 'GeneralExpensePage', component: OthGeneralExpenseComponent },
+  { path: 'OthGeneralExpenseEditPage', component: OthGeneralExpenseEditComponent },
+  { path: 'LockUnlockPage', component: LockUnlockComponent },
+  { path: 'AlertLogPage', component: AlertLogPageComponent },
+  { path: 'OBLReleasedPage', component: OblReleaseComponent },
+  { path: 'OBLReleasedEditPage', component: OblReleaseEditComponent },
+  { path: 'OBLMBLUsagePage', component: MblUsageComponent },
+  { path: 'MblUsageEditPage', component: MlbUsageEditComponent },
+  { path: 'GeneralFileUploadPage', component: GenFileUploadComponent },
+  { path: 'GeneralFileUploadEditPage', component: GenFileUploadEditComponent },
+  { path: 'PayrollPage', component: PayrollDetComponent },
+  { path: 'PayrollEditPage', component: PayrollDetEditComponent },
+  { path: 'SystemMessagePage', component: PreSetMsgComponent },
+  { path: 'SystemMessageEditPage', component: PreSetMsgEditComponent },
+  { path: 'WireTransferPage', component: WireTransferedComponent },
+  { path: 'WireTransferEditPage', component: WireTransferedEditComponent },
+  { path: 'FormsUploadPage', component: FormsComponent },
+  { path: 'FormsUploadEditPage', component: FormsEditComponent },
+  { path: 'PayrollTaxPage', component: PayrollTaxComponent },
 ];
 
 @NgModule({
