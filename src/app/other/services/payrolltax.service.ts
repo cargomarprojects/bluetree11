@@ -24,6 +24,10 @@ export class PayrollTaxService {
     public initlialized: boolean;
     private appid = ''
 
+    public searchString: string = '';
+    public refno: string = '';
+    public payrollDate: string = '';
+
     constructor(
         private http2: HttpClient,
         private gs: GlobalService
@@ -42,7 +46,7 @@ export class PayrollTaxService {
             sortorder: false,
             errormessage: '',
             records: [],
-            searchQuery: <SearchQuery>{ searchString: '', fromdate: this.gs.getPreviousDate(this.gs.SEARCH_DATE_DIFF),mbl_refno:'', todate: this.gs.defaultValues.today },
+            searchQuery: <SearchQuery>{ searchString: '', fromdate: this.gs.getPreviousDate(this.gs.SEARCH_DATE_DIFF), mbl_refno: '', todate: this.gs.defaultValues.today },
             pageQuery: <PageQuery>{ action: 'NEW', page_count: 0, page_current: -1, page_rowcount: 0, page_rows: 0 }
         };
         this.mdata$.next(this.record);
@@ -69,7 +73,7 @@ export class PayrollTaxService {
             sortorder: false,
             errormessage: '',
             records: [],
-            searchQuery: <SearchQuery>{ searchString: '', fromdate: this.gs.getPreviousDate(this.gs.SEARCH_DATE_DIFF),mbl_refno:'', todate: this.gs.defaultValues.today },
+            searchQuery: <SearchQuery>{ searchString: '', fromdate: this.gs.getPreviousDate(this.gs.SEARCH_DATE_DIFF), mbl_refno: '', todate: this.gs.defaultValues.today },
             pageQuery: <PageQuery>{ action: 'NEW', page_count: 0, page_current: -1, page_rowcount: 0, page_rows: 0 }
         };
 
@@ -135,6 +139,9 @@ export class PayrollTaxService {
         return this.http2.post<any>(this.gs.baseUrl + '/api/Other/PayrollTax/List', SearchData, this.gs.headerparam2('authorized'));
     }
 
+    DetList(SearchData: any) {
+        return this.http2.post<any>(this.gs.baseUrl + '/api/Other/PayrollTax/DetList', SearchData, this.gs.headerparam2('authorized'));
+    }
 
 }
 

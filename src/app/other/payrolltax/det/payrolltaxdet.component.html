@@ -1,63 +1,99 @@
 <div class="page-header">
   <div class="col">
-    <label class="mr-1">{{mainservice.title}}</label>
+    <label class="mr-3">{{title}}</label>
     <button class="btn btn-primary btn-sm mr-1" (click)="Close()">Return</button>
   </div>
 </div>
-
-<div *ngIf="errorMessage$ | async as errorMessage" class="alert alert-danger">
-  {{errorMessage}}
+<div *ngIf="errorMessage.length >0">
+  <div class="alert alert-success">
+    <a (click)="errorMessage=[]" class="close" aria-label="close">&times;</a>
+    <ul>
+      <li *ngFor="let str of errorMessage">
+        <p class="h4"> {{str}}</p>
+      </li>
+    </ul>
+  </div>
 </div>
-
-<!-- <app-payrolltaxdet-header [_query]="searchQuery$ | async" (searchEvents)="searchEvents($event)">
-</app-payrolltaxdet-header> -->
-
-<App-Page2 [_pageQuery]="pageQuery$ | async" (pageEvents)="pageEvents($event)"></App-Page2>
-
-<div class="page-body table-responsive">
-  <table class="table  table-hover table-sm">
-    <thead class="page-body-thead">
-      <tr>
-        <th>EMPLOYEE</th>
-        <th>PAYROLL.DATE</th>
-        <th>GROSS</th>
-        <th>MEDICAL</th>
-        <th>GR.AFTER.DEDUCT</th>
-        <th>FICA</th>
-        <th>MEDICARE</th>
-        <th>FEDERAL</th>
-        <th>STATE</th>
-        <th>CITY</th>
-        <th>CA.SDI</th>
-        <th>SUPP.INS.</th>
-        <th>IRC</th>
-        <th>NET PAY</th>
-        <th>EMPLR.IRC</th>
-      </tr>
-    </thead>
-    <tbody class="page-body-tbody">
-      <tr *ngFor="let rec of records$ | async" (mousedown)="mainservice.selectRowId(rec.cpd_pkid)"
-        [class.selected]="rec.cpd_pkid == mainservice.getRowId()">
-        <td>{{rec.cpd_emp_name}}</td>
-        <td>{{rec.cpd_payroll_date | date : gs.FRONTEND_DATEFORMAT }}</td>
-        <td>{{rec.A1 | number : '1.2-2'}} </td>
-        <td>{{rec.D8 | number : '1.2-2'}} </td>
-        <td>{{rec.A9 | number : '1.2-2'}} </td>
-        <td>{{rec.D1 | number : '1.2-2'}} </td>
-        <td>{{rec.D2 | number : '1.2-2'}} </td>
-        <td>{{rec.D3 | number : '1.2-2'}} </td>
-        <td>{{rec.D4 | number : '1.2-2'}} </td>
-        <td>{{rec.D5 | number : '1.2-2'}} </td>
-        <td>{{rec.D9 | number : '1.2-2'}} </td>
-        <td>{{rec.D6 | number : '1.2-2'}}</td>
-        <td>{{rec.D7 | number : '1.2-2'}}</td>
-        <td>{{rec.NET | number : '1.2-2'}}</td>
-        <td>{{rec.EMPLR_CONTRIBUTION | number : '1.2-2'}}</td> 
-      </tr>
-    </tbody>
-  </table>
+<div class="page-body">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="form-group row">
+        <label class="col-4 col-form-label col-form-label-sm">Ref#</label>
+        <div class="col-8">
+          <input class="form-control form-control-sm" disabled type="text" [(ngModel)]="mainService.refno" />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="form-group row">
+        <label class="col-4 col-form-label col-form-label-sm">Payroll Date</label>
+        <div class="col-8">
+          <app-date disabled [inputdate]="mainService.payrollDate" (ValueChanged)="mainService.payrollDate=$event">
+          </app-date>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="form-group row">
+        <label class="col-4 col-form-label col-form-label-sm">Name</label>
+        <div class="col-8">
+          <input class="form-control form-control-sm" type="text" [(ngModel)]="mainService.searchString"
+            (blur)="onBlur('searchString')" />
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="form-group row">
+        <label class="col-4 col-form-label col-form-label-sm"></label>
+        <div class="col-8">
+          <button (click)="DetList('SCREEN')" class="btn btn-primary btn-sm mr-1">Search</button>
+          <button (click)="DetList('EXCEL')" class="btn btn-primary btn-sm mr-1">Excel</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-
-<App-Page2 [_pageQuery]="pageQuery$ | async" (pageEvents)="pageEvents($event)"></App-Page2>
-
-<br />
+<div class="page-body">
+  <div class="row">
+    <div class="col-md-12 p-1">
+      <div class="page-body table-responsive table-bordered">
+        <table class="table  table-hover table-sm">
+          <thead class="page-body-thead">
+            <tr>
+              <th>NAME</th>
+              <th>DATE</th>
+              <th>MEDICAL</th>
+              <th>FICA</th>
+              <th>MEDICARE</th>
+              <th>FEDERAL</th>
+              <th>STATE.INCOME.TAX</th>
+              <th>STATE.HOLD.TAX</th>
+              <th>CITY</th>
+              <th>CA.SDI</th>
+              <th>SUPP.INSURANCE</th>
+              <th>IRC</th>
+              <th>IRA</th>
+            </tr>
+          </thead>
+          <tbody class="page-body-tbody">
+            <tr *ngFor="let rec of records">
+              <td>{{rec.cpl_emp_name}}</td>
+              <td>{{rec.cpl_date | date : gs.FRONTEND_DATEFORMAT }}</td>
+              <td>{{rec.cpl_medical | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_fica | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_medicare | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_federal | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_state_tax | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_state_hold_tax | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_city | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_casdi | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_supp_insurance | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_irc | number : '1.2-2'}} </td>
+              <td>{{rec.cpl_ira | number : '1.2-2'}} </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
